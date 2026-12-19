@@ -3,12 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YXHTL · Game Guides</title>
-<meta name="description" content="Player-made guides for independent games, including RimWorld and Len's Island. Browse practical walkthroughs, references, and in-depth guides.">
+<title>YXHTL Game Guides | RimWorld and Len's Island guides, editorial standards and updates</title>
+<meta name="description" content="YXHTL is a player-run guide site focused on RimWorld and Len's Island. This page explains how we check sources, mark uncertainty and record corrections, with the latest update log.">
 <link rel="canonical" href="https://yxhtl.com/en/">
 <link rel="alternate" hreflang="zh-CN" href="https://yxhtl.com/">
 <link rel="alternate" hreflang="en" href="https://yxhtl.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://yxhtl.com/">
+<meta property="og:title" content="YXHTL Game Guides | RimWorld and Len's Island guides">
+<meta property="og:description" content="A player-run bilingual guide site. Read our editorial standards, data sources and latest corrections.">
+<meta property="og:url" content="https://yxhtl.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YXHTL">
 <!-- Google tag (gtag.js) -->
 <script>
   if (location.hostname === "yxhtl.com") {
@@ -23,75 +28,169 @@
   }
 </script>
 <style>
-  :root{--bg:#1a1a1f;--card-bg:#24242b;--border:#333;--text:#c8c8d0;--muted:#888;--accent:#d4956b;--accent2:#14a098;--green:#4a9;--radius:14px}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;line-height:1.7}
-  .topbar{width:min(100%,800px);display:flex;justify-content:flex-end;margin-bottom:14px}
-  .language-switch{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:13px}
+  :root{--bg:#16171c;--panel:#20222a;--panel2:#272a34;--border:#343846;--text:#d5d7df;--muted:#9aa0ad;--accent:#e0a377;--accent2:#69c9bd;--link:#8ec5ff;--radius:14px}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
+  a{color:var(--link)}
+  a:hover{color:#c4e1ff}
+  .wrap{width:min(100% - 36px,920px);margin:0 auto;padding:24px 0 44px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:36px}
+  .brand{font-weight:800;letter-spacing:.04em;color:#fff}
+  .language-switch{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:999px;padding:5px 14px;font-size:13px}
   .language-switch a{color:var(--muted);text-decoration:none}
-  .language-switch a:hover,.language-switch a[aria-current="page"]{color:#fff}
+  .language-switch a[aria-current="page"],.language-switch a:hover{color:#fff}
   .language-switch a[aria-current="page"]{font-weight:700}
   .language-switch span{color:var(--border)}
-  .header{text-align:center;margin-bottom:48px}
-  .header h1{font-size:clamp(28px,5vw,42px);color:#fff;margin-bottom:6px}
-  .header p{color:var(--muted);font-size:16px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:800px;width:100%}
-  .card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:32px;transition:.2s;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:12px}
-  .card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 32px rgba(0,0,0,.3)}
-  .card .icon{font-size:48px}
-  .card h2{font-size:22px;color:#fff}
-  .card p{color:var(--muted);font-size:14px;flex:1}
-  .card .tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--accent)}
-  .card .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
-  .card:nth-child(2) .tag{color:var(--accent2)}
-  .card:nth-child(2) .tag::before{background:var(--accent2)}
-  .footer{margin-top:48px;text-align:center;font-size:13px;color:var(--muted)}
-  .coming{opacity:.4;pointer-events:none}
-  .coming .tag::before{background:var(--muted)}
+  .eyebrow{color:var(--accent);font-size:14px;font-weight:700;letter-spacing:.03em;margin:0 0 8px}
+  h1{font-size:clamp(30px,5vw,50px);line-height:1.15;color:#fff;margin:0 0 18px;max-width:17em}
+  .lead{font-size:17px;color:#c5c9d3;max-width:46em;margin:0 0 10px}
+  .updated{font-size:13px;color:var(--muted);margin:14px 0 0}
+  h2{color:#fff;font-size:24px;line-height:1.35;margin:0 0 6px}
+  .section{margin-top:54px}
+  .section-lead{color:var(--muted);margin:0 0 20px;max-width:50em}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:12px}
+  .card .icon{font-size:36px;line-height:1}
+  .card h3{font-size:22px;margin:0;color:#fff;line-height:1.35}
+  .card p{margin:0;color:#b9bec9;font-size:15px}
+  .meta{color:var(--muted);font-size:13px}
+  .links{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:6px;padding-top:14px;border-top:1px solid var(--border);font-size:14px}
+  .links a{text-decoration:none;font-weight:600}
+  .principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px}
+  .principle{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px}
+  .principle h3{font-size:17px;color:#fff;margin:0 0 8px}
+  .principle p{margin:0;color:#b9bec9;font-size:14px}
+  .log{list-style:none;margin:0;padding:0;border-left:2px solid var(--border)}
+  .log li{position:relative;padding:0 0 22px 24px}
+  .log li:last-child{padding-bottom:0}
+  .log li::before{content:"";position:absolute;left:-6px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+  .log time{display:block;color:var(--accent2);font-size:13px;font-weight:700;letter-spacing:.02em}
+  .log strong{display:block;color:#e8eaf0;margin:2px 0 2px}
+  .log p{margin:0;color:#b0b6c2;font-size:14px}
+  .note{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:18px 20px;color:#b9bec9;font-size:14px;margin-top:22px}
+  footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+  footer p{margin:4px 0}
+  @media (max-width:560px){.wrap{padding-top:16px}.section{margin-top:42px}.card{padding:21px}}
 </style>
 <!-- Google AdSense -->
 <meta name="google-adsense-account" content="ca-pub-1144351391267204">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1144351391267204" crossorigin="anonymous"></script>
 </head>
 <body>
-
-<div class="topbar">
-  <nav class="language-switch" aria-label="Language">
-    <a href="/" lang="zh-CN">中文</a>
-    <span aria-hidden="true">|</span>
-    <a href="/en/" lang="en" aria-current="page">English</a>
+<div class="wrap">
+  <nav class="topbar" aria-label="Header and language">
+    <span class="brand">YXHTL · Game Guides</span>
+    <span class="language-switch" aria-label="Language">
+      <a href="/" lang="zh-CN">中文</a>
+      <span aria-hidden="true">|</span>
+      <a href="/en/" lang="en" aria-current="page">English</a>
+    </span>
   </nav>
+
+  <header>
+    <p class="eyebrow">Player-written guides for independent games</p>
+    <h1>Check how the game works. Then write the guide.</h1>
+    <p class="lead">YXHTL is a player-run, unofficial guide site. We currently focus on two bilingual sites: <strong>RimWorld</strong> and <strong>Len's Island</strong>. Every page should tell you what the claim rests on, which game version it covers, and when we last checked it.</p>
+    <p class="updated">Home page last updated: 2026-12-19</p>
+  </header>
+
+  <main>
+    <section class="section" aria-labelledby="sites-title">
+      <h2 id="sites-title">The two sites we maintain</h2>
+      <p class="section-lead">Both sites have Chinese and English indexes arranged by topic. Start with a link below, or open a site's full index.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="icon" aria-hidden="true">🪐</div>
+          <h3>RimWorld Guide</h3>
+          <p>Colonist selection, base building, temperature and freezers, power, DLCs, mods, orbital trade and a Chinese reference for the development-mode menus.</p>
+          <p class="meta">English and Chinese · topic guides and reference tables</p>
+          <div class="links">
+            <a href="https://rimworld.yxhtl.com/en/getting-started.html">Beginner guide</a>
+            <a href="https://rimworld.yxhtl.com/en/temperature.html">Temperature and freezers</a>
+            <a href="https://rimworld.yxhtl.com/en/devmode.html">Development mode reference</a>
+            <a href="https://rimworld.yxhtl.com/en/">All guides →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="icon" aria-hidden="true">🏝️</div>
+          <h3>Len's Island Guide</h3>
+          <p>Your first seven days, resource gathering, building, exploration, dungeons, farming, the item codex and the new controller and Steam Deck bindings from the December 5 update.</p>
+          <p class="meta">English and Chinese · topic guides and reference tables</p>
+          <div class="links">
+            <a href="https://lens.yxhtl.com/en/getting-started.html">Beginner guide</a>
+            <a href="https://lens.yxhtl.com/en/dungeons.html">Dungeons and combat</a>
+            <a href="https://lens.yxhtl.com/en/">All guides →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="method-title">
+      <h2 id="method-title">How we put a guide together</h2>
+      <p class="section-lead">Guides age and numbers change. So the checking has to be visible.</p>
+      <div class="principles">
+        <article class="principle">
+          <h3>Start with a primary source</h3>
+          <p>For mechanics and numbers we check the official Wiki, official Steam update notes, or rules we can recalculate ourselves. When we use the Wiki, we name the page and the date we checked it.</p>
+        </article>
+        <article class="principle">
+          <h3>Say when something is unknown</h3>
+          <p>If growth time has not been published, the table says TBA. If an old table has not been recalculated for a patch, it is labelled as old. We do not turn estimates into firm numbers or call a summary a hands-on test.</p>
+        </article>
+        <article class="principle">
+          <h3>Fix mistakes and leave a record</h3>
+          <p>When we find an error, we correct the matching English and Chinese pages and record the change below. If old and new values side by side would mislead readers, we remove the old claim or mark it clearly.</p>
+        </article>
+        <article class="principle">
+          <h3>Not official, not a fake playtest</h3>
+          <p>YXHTL is an unofficial, player-run site with no affiliation to any game's developer. Where we have not tested something in the game, we say that it comes from official notes or reference material.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="updates-title">
+      <h2 id="updates-title">Recent checks and updates</h2>
+      <p class="section-lead">Only recent changes with real edits are listed. Older changes are not kept at the top.</p>
+      <ol class="log">
+        <li>
+          <time datetime="2026-12-19">2026-12-19</time>
+          <strong>Home page: editorial standards, checking method and update log added</strong>
+          <p>This page now explains how we choose sources, mark uncertainty and record corrections instead of showing only two site cards.</p>
+        </li>
+        <li>
+          <time datetime="2026-12-19">2026-12-19</time>
+          <strong>RimWorld wealth guides (English and Chinese): wealth points and raider examples recalculated</strong>
+          <p>At 50,000 / 100,000 / 200,000 wealth the page used to show about 310 / 620 / 1,240 wealth points. The Wiki curve gives about 224 / 535 / 1,156; the 700,000 → 3,600 bend is now included. The "wealth for one more tribal raider" table is now an explicitly limited estimate that leaves out pawn points, the starting factor and the adaption factor. An unsourced fixed tile count was removed.</p>
+        </li>
+        <li>
+          <time datetime="2026-12-19">2026-12-19</time>
+          <strong>Len's Island farming guides (English and Chinese): only verifiable price data remains</strong>
+          <p>The official Wiki still marks growth time and profit-related data as TBA on 2026-12-19. We removed the profit calculator and net-profit column that lacked essential data. The pages now list seed sources, seed prices and known sell prices, with no profit estimate.</p>
+        </li>
+        <li>
+          <time datetime="2026-12-19">2026-12-19</time>
+          <strong>Len's Island dungeon guides (English and Chinese): marked "old 2026.07 table, not recalculated for the patch"</strong>
+          <p>The December 5 damage changes cannot be matched line by line to the old community names with confidence. No new numbers were forced into the old rows. The pages now state that HP, damage and spawn details are old reference data only.</p>
+        </li>
+        <li>
+          <time datetime="2026-12-18">2026-12-18</time>
+          <strong>RimWorld orbital trade guide checked against the official Wiki</strong>
+          <p>We corrected how buildings count toward storyteller wealth, the cost of requesting a caravan, its cooldown, and the requirements for comms consoles, beacons and outdoor pickup. We also published a Len's Island controller and Steam Deck reference, based on the official announcement rather than a hands-on test.</p>
+        </li>
+      </ol>
+    </section>
+
+    <aside class="note">
+      <strong>A note on game data:</strong> Values can go out of date quickly after a game update. Guides carry a check date and a scope near the top or the tables. If something differs from what you see in the current game, the live game wins — and we appreciate a pointer to it. We would rather publish fewer definite answers than quietly leave guesses in place.
+    </aside>
+  </main>
+
+  <footer>
+    <p>© 2026 YXHTL · An unofficial, player-run game guide site</p>
+    <p>RimWorld, Len's Island and their names and content belong to their respective rights holders. This site has no affiliation with or endorsement from any developer.</p>
+  </footer>
 </div>
-
-<div class="header">
-  <h1>🎮 Game Guides</h1>
-  <p>Player-made guides for independent games · More guides coming soon</p>
-</div>
-
-<div class="grid">
-  <a href="https://rimworld.yxhtl.com/en/" class="card">
-    <div class="icon">🪐</div>
-    <h2>RimWorld Guide</h2>
-    <p>From choosing colonists and surviving the first week to base building, combat, DLCs, and mods. Find practical guides for every stage of your colony.</p>
-    <span class="tag">29 guides · Chinese and English</span>
-  </a>
-
-  <a href="https://lens.yxhtl.com/en/" class="card">
-    <div class="icon">🏝️</div>
-    <h2>Len's Island Guide</h2>
-    <p>A survival guide covering a seven-day roadmap, dungeon combat, farming, building, and quick references—from your first swing to the deepest dungeon.</p>
-    <span class="tag">8 topics · 45+ item entries · Chinese and English</span>
-  </a>
-
-  <div class="card coming">
-    <div class="icon">🎲</div>
-    <h2>More Guides Coming Soon</h2>
-    <p>Have a game you'd like to see covered? Send us a suggestion.</p>
-    <span class="tag">In preparation</span>
-  </div>
-</div>
-
-<div class="footer">© 2026 YXHTL · Player-made game guide directory · Non-profit</div>
-
 </body>
 </html>

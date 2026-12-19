@@ -3,12 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YXHTL · 游戏攻略导航</title>
-<meta name="description" content="独立游戏中文攻略站导航：RimWorld 边缘世界、Len's Island 莱恩岛等热门独立游戏的新手攻略、数据速查和深度解析。">
+<title>YXHTL 游戏攻略站 | RimWorld 与 Len's Island 攻略、编辑原则和更新记录</title>
+<meta name="description" content="YXHTL 是玩家自办的独立游戏攻略站，目前重点维护 RimWorld（边缘世界）与 Len's Island（莱恩岛）两个中英双语攻略站。这里说明我们的编辑原则、核对办法和最近的更新记录。">
 <link rel="canonical" href="https://yxhtl.com/">
 <link rel="alternate" hreflang="zh-CN" href="https://yxhtl.com/">
 <link rel="alternate" hreflang="en" href="https://yxhtl.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://yxhtl.com/">
+<meta property="og:title" content="YXHTL 游戏攻略站 | RimWorld 与 Len's Island 攻略">
+<meta property="og:description" content="玩家自办的中英双语攻略站。写明编辑原则、数据来源、核对日期和最近的更正。">
+<meta property="og:url" content="https://yxhtl.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YXHTL">
 <!-- Google tag (gtag.js) -->
 <script>
   if (location.hostname === "yxhtl.com") {
@@ -23,75 +28,169 @@
   }
 </script>
 <style>
-  :root{--bg:#1a1a1f;--card-bg:#24242b;--border:#333;--text:#c8c8d0;--muted:#888;--accent:#d4956b;--accent2:#14a098;--green:#4a9;--radius:14px}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;line-height:1.7}
-  .header{text-align:center;margin-bottom:48px}
-  .header h1{font-size:clamp(28px,5vw,42px);color:#fff;margin-bottom:6px}
-  .header p{color:var(--muted);font-size:16px}
-  .topbar{width:min(100%,800px);display:flex;justify-content:flex-end;margin-bottom:14px}
-  .language-switch{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:13px}
+  :root{--bg:#16171c;--panel:#20222a;--panel2:#272a34;--border:#343846;--text:#d5d7df;--muted:#9aa0ad;--accent:#e0a377;--accent2:#69c9bd;--link:#8ec5ff;--radius:14px}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+  a{color:var(--link)}
+  a:hover{color:#c4e1ff}
+  .wrap{width:min(100% - 36px,920px);margin:0 auto;padding:24px 0 44px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:36px}
+  .brand{font-weight:800;letter-spacing:.04em;color:#fff}
+  .language-switch{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:999px;padding:5px 14px;font-size:13px}
   .language-switch a{color:var(--muted);text-decoration:none}
-  .language-switch a:hover,.language-switch a[aria-current="page"]{color:#fff}
+  .language-switch a[aria-current="page"],.language-switch a:hover{color:#fff}
   .language-switch a[aria-current="page"]{font-weight:700}
   .language-switch span{color:var(--border)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:800px;width:100%}
-  .card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:32px;transition:.2s;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:12px}
-  .card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 32px rgba(0,0,0,.3)}
-  .card .icon{font-size:48px}
-  .card h2{font-size:22px;color:#fff}
-  .card p{color:var(--muted);font-size:14px;flex:1}
-  .card .tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--accent)}
-  .card .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
-  .card:nth-child(2) .tag{color:var(--accent2)}
-  .card:nth-child(2) .tag::before{background:var(--accent2)}
-  .footer{margin-top:48px;text-align:center;font-size:13px;color:var(--muted)}
-  .coming{opacity:.4;pointer-events:none}
-  .coming .tag::before{background:var(--muted)}
+  .eyebrow{color:var(--accent);font-size:14px;font-weight:700;letter-spacing:.03em;margin:0 0 8px}
+  h1{font-size:clamp(30px,5vw,50px);line-height:1.2;color:#fff;margin:0 0 18px;max-width:18em}
+  .lead{font-size:17px;color:#c5c9d3;max-width:46em;margin:0 0 10px}
+  .updated{font-size:13px;color:var(--muted);margin:14px 0 0}
+  h2{color:#fff;font-size:24px;line-height:1.35;margin:0 0 6px}
+  .section{margin-top:54px}
+  .section-lead{color:var(--muted);margin:0 0 20px;max-width:50em}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:12px}
+  .card .icon{font-size:36px;line-height:1}
+  .card h3{font-size:22px;margin:0;color:#fff;line-height:1.4}
+  .card p{margin:0;color:#b9bec9;font-size:15px}
+  .meta{color:var(--muted);font-size:13px}
+  .links{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:6px;padding-top:14px;border-top:1px solid var(--border);font-size:14px}
+  .links a{text-decoration:none;font-weight:600}
+  .principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px}
+  .principle{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px}
+  .principle h3{font-size:17px;color:#fff;margin:0 0 8px}
+  .principle p{margin:0;color:#b9bec9;font-size:14px}
+  .log{list-style:none;margin:0;padding:0;border-left:2px solid var(--border)}
+  .log li{position:relative;padding:0 0 22px 24px}
+  .log li:last-child{padding-bottom:0}
+  .log li::before{content:"";position:absolute;left:-6px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+  .log time{display:block;color:var(--accent2);font-size:13px;font-weight:700;letter-spacing:.02em}
+  .log strong{display:block;color:#e8eaf0;margin:2px 0 2px}
+  .log p{margin:0;color:#b0b6c2;font-size:14px}
+  .note{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:18px 20px;color:#b9bec9;font-size:14px;margin-top:22px}
+  footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+  footer p{margin:4px 0}
+  @media (max-width:560px){.wrap{padding-top:16px}.section{margin-top:42px}.card{padding:21px}}
 </style>
 <!-- Google AdSense -->
 <meta name="google-adsense-account" content="ca-pub-1144351391267204">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1144351391267204" crossorigin="anonymous"></script>
 </head>
 <body>
-
-<div class="topbar">
-  <nav class="language-switch" aria-label="语言">
-    <a href="/" lang="zh-CN" aria-current="page">中文</a>
-    <span aria-hidden="true">|</span>
-    <a href="/en/" lang="en">English</a>
+<div class="wrap">
+  <nav class="topbar" aria-label="页头和语言">
+    <span class="brand">YXHTL · 游戏攻略站</span>
+    <span class="language-switch" aria-label="语言">
+      <a href="/" lang="zh-CN" aria-current="page">中文</a>
+      <span aria-hidden="true">|</span>
+      <a href="/en/" lang="en">English</a>
+    </span>
   </nav>
+
+  <header>
+    <p class="eyebrow">玩家自己整理的独立游戏攻略</p>
+    <h1>把游戏机制查清楚，再写成能用的攻略</h1>
+    <p class="lead">YXHTL 是玩家自办的非官方攻略站，目前重点维护 <strong>RimWorld（边缘世界）</strong>和 <strong>Len's Island（莱恩岛）</strong>两个中英双语站点。我们希望每一页都能回答清楚：这条结论依据什么、适用于哪个版本、我们核对到哪一天。</p>
+    <p class="updated">最近一次首页更新：2026-12-19</p>
+  </header>
+
+  <main>
+    <section class="section" aria-labelledby="sites-title">
+      <h2 id="sites-title">目前维护的两个攻略站</h2>
+      <p class="section-lead">两个站都有中英双语目录，分别按专题整理。先从下面这些入口看，或者直接进入站点看全部目录。</p>
+      <div class="grid">
+        <article class="card">
+          <div class="icon" aria-hidden="true">🪐</div>
+          <h3>RimWorld 环世界攻略站</h3>
+          <p>从开局选人、基地建设、温度与冷藏、电力，到 DLC、Mod、轨道贸易和开发者模式菜单中文对照。</p>
+          <p class="meta">中英双语 · 专题攻略与资料表</p>
+          <div class="links">
+            <a href="https://rimworld.yxhtl.com/rimworld-guide-getting-started.html">开局生存指南</a>
+            <a href="https://rimworld.yxhtl.com/rimworld-guide-temperature.html">温度与冷藏</a>
+            <a href="https://rimworld.yxhtl.com/rimworld-guide-devmode.html">开发者模式中文对照</a>
+            <a href="https://rimworld.yxhtl.com/">全部攻略 →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="icon" aria-hidden="true">🏝️</div>
+          <h3>Len's Island 莱恩岛攻略站</h3>
+          <p>从落地后的前七天、资源采集、建造与探索，到地牢、农场、物品图鉴和 12 月 5 日新版手柄键位整理。</p>
+          <p class="meta">中英双语 · 专题攻略与资料表</p>
+          <div class="links">
+            <a href="https://lens.yxhtl.com/getting-started.html">开局生存指南</a>
+            <a href="https://lens.yxhtl.com/controllers.html">手柄与 Steam Deck 键位</a>
+            <a href="https://lens.yxhtl.com/">全部攻略 →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="method-title">
+      <h2 id="method-title">我们怎么做内容</h2>
+      <p class="section-lead">攻略会过时，数字会变，所以核对过程必须能拿出来看。</p>
+      <div class="principles">
+        <article class="principle">
+          <h3>先查一手来源</h3>
+          <p>机制和数值优先对照官方 Wiki、Steam 官方更新公告，或者自己复算。参考 Wiki 时写清是哪一页、核对到哪一天。</p>
+        </article>
+        <article class="principle">
+          <h3>查不清就明说</h3>
+          <p>生长周期没公布就标 TBA；旧版数值没重算就注明旧表。不拿估算或猜测填成确定数字，也不把整理说成实机测试。</p>
+        </article>
+        <article class="principle">
+          <h3>错了就改，并且留痕</h3>
+          <p>发现错误会直接修正中英文对应页面，并把改动写进下面的更新记录。新旧表混在一起会误导读者的，就先撤下或显著标注。</p>
+        </article>
+        <article class="principle">
+          <h3>不是官方，也不冒充实测</h3>
+          <p>YXHTL 是玩家自办的非官方站点，与各游戏开发商没有隶属关系。没亲手试过的内容会明说是资料整理，不写成亲身体验。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="updates-title">
+      <h2 id="updates-title">最近核对和更新</h2>
+      <p class="section-lead">只列最近有实际改动的记录。旧版本的变化不再写在最上面。</p>
+      <ol class="log">
+        <li>
+          <time datetime="2026-12-19">2026-12-19</time>
+          <strong>首页补上编辑原则、核对办法和更新记录</strong>
+          <p>这一页从两张站点卡片，补充了我们现在怎样选来源、怎样标记不确定项、怎样记录更正。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-19">2026-12-19</time>
+          <strong>RimWorld 财富管理中英文页重算财富点数与袭击点数示例</strong>
+          <p>50,000 / 100,000 / 200,000 财富对应的财富点数改为按 Wiki 曲线计算的约 224 / 535 / 1,156；补上 700,000 的 3,600 拐点。把“多一个部落袭击者要多少财富”改为注明适用区间的粗估，并写明殖民者点数、起始因子、适应因子没有计入。删掉没有来源的固定块数说法。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-19">2026-12-19</time>
+          <strong>Len's Island 农场中英文页只保留可核实的价格数据</strong>
+          <p>官方 Wiki 在 2026-12-19 仍把生长周期和收益相关数据标为 TBA。我们撤下了缺关键数据的利润计算器和“净利润”列，改为种子来源、种子价与已知售价速查，不再估算利润。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-19">2026-12-19</time>
+          <strong>Len's Island 地牢中英文页显著标注“2026.07 旧表，未按补丁重算”</strong>
+          <p>12 月 5 日补丁的伤害调整与旧表用名不能逐项可靠对应，所以没有硬套新数值；页面现在明确说明血量、伤害和出没信息只能当旧资料参考。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-18">2026-12-18</time>
+          <strong>RimWorld 轨道贸易页对照官方 Wiki 修正说明</strong>
+          <p>重修了建筑计入叙事者财富的比例、呼叫商队的成本和冷却，并补充通讯台、信标放置和露天收货条件。同时上线了 Len's Island 手柄与 Steam Deck 键位整理（按官方公告整理，不是实机测试）。</p>
+        </li>
+      </ol>
+    </section>
+
+    <aside class="note">
+      <strong>数据说明：</strong>游戏版本更新后，页面里的旧数据可能很快过时。每篇攻略顶部或表格附近会标出核对日期和适用范围；如果和当前游戏内显示不一样，以当前游戏为准，也欢迎指出。我们更愿意少写一点确定的，少留一点猜的。
+    </aside>
+  </main>
+
+  <footer>
+    <p>© 2026 YXHTL · 玩家自办的非官方游戏攻略站</p>
+    <p>RimWorld 与 Len's Island 的名称、商标和游戏内容归各自权利人所有；本站与开发商无隶属关系，亦未获其背书。</p>
+  </footer>
 </div>
-
-<div class="header">
-  <h1>🎮 游戏攻略导航</h1>
-  <p>独立游戏中文攻略站合集 · 持续新增中</p>
-</div>
-
-<div class="grid">
-  <a href="https://rimworld.yxhtl.com" class="card">
-    <div class="icon">🪐</div>
-    <h2>RimWorld 攻略站</h2>
-    <p>边缘世界新手到精通：开局选人、基地建设、战斗防御、DLC解析、Mod推荐。从活下去到活得好。</p>
-    <span class="tag">29 篇攻略 · 中英双语</span>
-  </a>
-
-  <a href="https://lens.yxhtl.com" class="card">
-    <div class="icon">🏝️</div>
-    <h2>Len's Island 攻略站</h2>
-    <p>莱恩岛生存指南：7天时间线、地牢战斗、农场种植、建造指南、资源速查。从落地第一斧到地牢深处。</p>
-    <span class="tag">8 大专题 · 45+物品图鉴 · 中英双语</span>
-  </a>
-
-  <div class="card coming">
-    <div class="icon">🎲</div>
-    <h2>更多攻略即将上线…</h2>
-    <p>有想看的游戏攻略？欢迎反馈建议。</p>
-    <span class="tag">筹备中</span>
-  </div>
-</div>
-
-<div class="footer">© 2026 YXHTL · 玩家攻略导航 · 非营利性攻略站</div>
-
 </body>
 </html>
